@@ -288,10 +288,19 @@ export default function App() {
     if (link && nav && nav.scrollWidth > nav.clientWidth) {
       const l = link.getBoundingClientRect();
       const n = nav.getBoundingClientRect();
-      nav.scrollTo({
-        left: Math.max(0, nav.scrollLeft + (l.left - n.left) - 24),
-        behavior: "smooth",
-      });
+      // position of the active tab if the bar were scrolled fully to the start
+      const startRight = l.right - n.left + nav.scrollLeft;
+      let left;
+      if (startRight <= nav.clientWidth - 8) {
+        left = 0; // it fits with the first tab showing, so start from the first tab
+      } else if (l.right > n.right - 8) {
+        left = nav.scrollLeft + (l.right - n.right) + 16; // minimal nudge to show it
+      } else if (l.left < n.left + 8) {
+        left = nav.scrollLeft - (n.left - l.left) - 16;
+      } else {
+        return; // already fully visible, leave the bar where it is
+      }
+      nav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
     }
   }, [active]);
 
