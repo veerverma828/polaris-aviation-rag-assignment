@@ -148,7 +148,9 @@ export const poor = {
 
 Source: Rag file test.txt, sections 4. SERVICE CENTRES`,
   judgment: `The Kolkata answer was wrong. Section 4 is the only passage about service centres, and it lists just Tamil Nadu, Karnataka, Kerala and Telangana under the South region. Kolkata and West Bengal don't appear there or in any of the other four passages, so the claim that Kolkata is in the South didn't come from the file. The model made it up and still cited section 4. It did get Coimbatore right as the South centre, but that doesn't help here. It should have said the document doesn't say where to send a drone from Kolkata. The right passage was retrieved, so the problem is in the answering, and this can be solved with a little tweak in the prompt.`,
-  shots: [],
+  shots: [
+    { src: "shots/kolkata-wrong-answer.png", alt: "Querywise: the original Kolkata answer, which wrongly places Kolkata in the South region, with the retrieved passages" },
+  ],
 };
 
 // The four sentences below are the brief's own sentences, in order.
